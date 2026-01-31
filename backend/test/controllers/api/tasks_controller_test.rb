@@ -52,6 +52,14 @@ module Api
       assert_equal "Updated", @task.reload.title
     end
 
+    test "update fails without title" do
+      patch api_task_url(@task), params: { task: { title: "" } }
+
+      assert_response :unprocessable_entity
+      body = JSON.parse(response.body)
+      assert_includes body["errors"], "Title can't be blank"
+    end
+
     test "destroy removes a task" do
       assert_difference("Task.count", -1) do
         delete api_task_url(@task)
