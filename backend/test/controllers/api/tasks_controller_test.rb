@@ -38,6 +38,14 @@ module Api
       assert_response :created
     end
 
+    test "create fails without a title" do
+      post api_tasks_url, params: { task: { priority: 2, status: :pending } }
+
+      assert_response :unprocessable_entity
+      body = JSON.parse(response.body)
+      assert_includes body["errors"], "Title can't be blank"
+    end
+
     test "update modifies a task" do
       patch api_task_url(@task), params: { task: { title: "Updated" } }
       assert_response :success
