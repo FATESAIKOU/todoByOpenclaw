@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+pending_task:
+  title: First Task
+  description: Pending work
+  status: 0
+  priority: 2
+  due_date: 2026-01-31
+
+done_task:
+  title: Done Task
+  description: Already finished
+  status: 2
+  priority: 4
+  due_date: 2026-02-14
